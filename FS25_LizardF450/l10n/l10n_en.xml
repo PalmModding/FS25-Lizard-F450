@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="typeDesc_car" text="Car"/>
+        <text name="function_car" text="Transport and towing"/>
+    </texts>
+</l10n>
