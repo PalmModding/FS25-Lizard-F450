@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="106">
+    <author>Jayden Imel</author>
+    <version>0.1.0.0</version>
+    <title>
+        <en>Lizard F450</en>
+        <de>Lizard F450</de>
+    </title>
+    <description>
+        <en><![CDATA[A heavy-duty dually pickup truck for farm work, towing and hauling.
+
+Starter build 0.1.0.0: vehicle configuration, store data and folder structure are included. The licensed 3D model (i3d) must be added in GIANTS Editor before this mod is drivable or submittable to ModHub. No custom scripts are used, keeping the structure console-ready.
+
+Changelog 0.1.0.0:
+- Initial PC + console-ready structure]]></en>
+        <de><![CDATA[Ein schwerer Dually-Pickup fuer Hofarbeit, Anhaenger und Transporte.
+
+Starter-Version 0.1.0.0: Fahrzeugkonfiguration, Shop-Daten und Ordnerstruktur sind enthalten. Das lizenzierte 3D-Modell (i3d) muss im GIANTS Editor hinzugefuegt werden, bevor der Mod fahrbar oder fuer ModHub einreichbar ist. Keine eigenen Skripte, daher konsolenbereit strukturiert.]]></de>
+    </description>
+    <iconFilename>icon_lizardF450.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <l10n filenamePrefix="l10n/l10n"/>
+    <brands>
+        <!-- Lizard is the base-game fantasy brand used for console-safe mods. -->
+        <brand name="LIZARD" title="Lizard" image="textures/brand_lizard.dds"/>
+    </brands>
+    <storeItems>
+        <storeItem xmlFilename="xml/lizardF450.xml"/>
+    </storeItems>
+</modDesc>
