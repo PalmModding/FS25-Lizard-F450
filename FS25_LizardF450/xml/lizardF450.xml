@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!--
+  Lizard F450 - Farming Simulator 25 vehicle configuration (starter)
+  ===================================================================
+  IMPORTANT: This XML is a configuration template. It becomes a drivable
+  vehicle only after a licensed F450 3D model is built/imported in
+  GIANTS Editor, saved as i3d/lizardF450.i3d, and every node="..." index
+  below is matched to the real node indices of that i3d scene graph
+  (wheels, steering, lights, cameras, attacher joints, exhaust, etc.).
+  No custom scripts are referenced - console-ready by design.
+-->
+<vehicle type="car" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/vehicle.xsd">
+    <annotation>Lizard F450 dually pickup - starter configuration by Jayden Imel</annotation>
+
+    <base>
+        <typeDesc>$l10n_typeDesc_car</typeDesc>
+        <filename>i3d/lizardF450.i3d</filename>
+        <size width="2.4" length="6.8" height="2.1" lengthOffset="0.2"/>
+        <components>
+            <component node="0" centerOfMass="0 0.9 0.2" solverIterationCount="10" mass="3800"/>
+        </components>
+        <schemaOverlay>
+            <default name="DEFAULT"/>
+            <attacherJoint position="0 0" rotation="0" inverseRotation="false" name="TRAILER"/>
+        </schemaOverlay>
+    </base>
+
+    <storeData>
+        <name>F450</name>
+        <specs>
+            <power>475</power>
+            <maxSpeed>120</maxSpeed>
+            <price>85000</price>
+            <dailyUpkeep>85</dailyUpkeep>
+            <brand>LIZARD</brand>
+            <category>cars</category>
+            <combination xmlFilename="$data/vehicles/lizard/pickupTT/pickupTT.xml"/>
+        </specs>
+        <functions>
+            <function>$l10n_function_car</function>
+        </functions>
+        <image>textures/store_lizardF450.dds</image>
+        <rotation>0</rotation>
+        <brandIconOffset x="0" y="0" width="1" height="1"/>
+    </storeData>
+
+    <baseMaterialConfigurations>
+        <material name="lizardF450_body_mat" shaderParameter="colorMat0"/>
+        <baseMaterialConfiguration name="Arctic White" color="0.93 0.93 0.92 1" price="0"/>
+        <baseMaterialConfiguration name="Agate Black" color="0.02 0.02 0.02 1" price="500"/>
+        <baseMaterialConfiguration name="Race Red" color="0.65 0.03 0.03 1" price="500"/>
+        <baseMaterialConfiguration name="Antimatter Blue" color="0.02 0.05 0.12 1" price="500"/>
+    </baseMaterialConfigurations>
+
+    <wheels>
+        <!-- TODO in GIANTS Editor: set repr/driveNode to the real wheel
+             nodes of the i3d and pick a base-game tire that fits a dually
+             rear axle. Values below are starting points only. -->
+        <wheelConfigurations>
+            <wheelConfiguration name="Standard" price="0">
+                <wheels autoRotateBackSpeed="1.2">
+                    <wheel repr="0&gt;0" driveNode="0&gt;0" isLeft="true"  rotSpeed="1" rotMax="28" rotMin="-28" ackermannSteeringIndex="1">
+                        <physics radius="0.42" width="0.28" mass="0.08" initialCompression="20" suspTravel="0.18" spring="55" damper="35" maxLongStiffness="2" maxLatStiffness="2" frictionScale="1.2"/>
+                    </wheel>
+                    <wheel repr="0&gt;1" driveNode="0&gt;1" isLeft="false" rotSpeed="1" rotMax="28" rotMin="-28" ackermannSteeringIndex="1">
+                        <physics radius="0.42" width="0.28" mass="0.08" initialCompression="20" suspTravel="0.18" spring="55" damper="35" maxLongStiffness="2" maxLatStiffness="2" frictionScale="1.2"/>
+                    </wheel>
+                    <wheel repr="0&gt;2" driveNode="0&gt;2" isLeft="true">
+                        <physics radius="0.42" width="0.50" mass="0.12" initialCompression="20" suspTravel="0.15" spring="75" damper="45" maxLongStiffness="2.5" maxLatStiffness="2.5" frictionScale="1.3"/>
+                    </wheel>
+                    <wheel repr="0&gt;3" driveNode="0&gt;3" isLeft="false">
+                        <physics radius="0.42" width="0.50" mass="0.12" initialCompression="20" suspTravel="0.15" spring="75" damper="45" maxLongStiffness="2.5" maxLatStiffness="2.5" frictionScale="1.3"/>
+                    </wheel>
+                </wheels>
+            </wheelConfiguration>
+        </wheelConfigurations>
+    </wheels>
+
+    <motorized>
+        <consumerConfigurations>
+            <consumerConfiguration>
+                <consumer fillUnitIndex="1" usage="0.045" fillType="DIESEL"/>
+                <consumer fillUnitIndex="2" usage="0.002" fillType="DEF"/>
+            </consumerConfiguration>
+        </consumerConfigurations>
+        <motorConfigurations>
+            <motorConfiguration name="6.7L Power Stroke V8 Diesel" hp="475" price="0">
+                <motor minRpm="650" maxRpm="3200" maxForwardSpeed="120" maxBackwardSpeed="25" brakeForce="18" lowBrakeForceScale="0.25" forwardsGears="10" backwardsGears="1" gearType="AUTOMATIC">
+                    <torque rpm="650" torque="0.55"/>
+                    <torque rpm="1200" torque="1.0"/>
+                    <torque rpm="1600" torque="1.0"/>
+                    <torque rpm="2400" torque="0.92"/>
+                    <torque rpm="3200" torque="0.72"/>
+                </motor>
+                <transmission minForwardGearRatio="12.5" maxForwardGearRatio="2.2" minBackwardGearRatio="14" maxBackwardGearRatio="6"/>
+                <differentialConfigurations>
+                    <differentialConfiguration name="4x4">
+                        <differential torqueRatio="0.5" maxSpeedRatio="1.4" index1="1" index2="2"/>
+                        <differential torqueRatio="0.5" maxSpeedRatio="1" index1="3" index2="4"/>
+                    </differentialConfiguration>
+                </differentialConfigurations>
+            </motorConfiguration>
+        </motorConfigurations>
+        <sounds>
+            <!-- TODO: point to base-game diesel pickup sounds ($data/...) or
+                 your own licensed recordings in sounds/. -->
+            <motorStart template="DEFAULT_MOTOR_START"/>
+            <motorStop template="DEFAULT_MOTOR_STOP"/>
+            <retarder template="DEFAULT_RETARDER"/>
+            <brake template="DEFAULT_BRAKE"/>
+            <compressedAir template="DEFAULT_COMPRESSED_AIR"/>
+            <reverseDrive template="DEFAULT_REVERSE_DRIVE"/>
+            <honk template="DEFAULT_HONK"/>
+        </sounds>
+        <exhaustEffects>
+            <exhaustEffect node="0&gt;10" minRpmColor="0.05 0.05 0.05 0.4" maxRpmColor="0.1 0.1 0.1 0.6" minRpmScale="0.6" maxRpmScale="1.4"/>
+        </exhaustEffects>
+    </motorized>
+
+    <fillUnit>
+        <fillUnitConfigurations>
+            <fillUnitConfiguration>
+                <fillUnits>
+                    <fillUnit unit="$l10n_unit_literShort" fillTypes="DIESEL" capacity="182" showOnHud="true" showInShop="true"/>
+                    <fillUnit unit="$l10n_unit_literShort" fillTypes="DEF" capacity="28" showOnHud="true"/>
+                </fillUnits>
+            </fillUnitConfiguration>
+        </fillUnitConfigurations>
+    </fillUnit>
+
+    <enterable>
+        <cameras>
+            <camera node="0&gt;20" rotatable="true" limit="true" rotMinX="-0.5" rotMaxX="0.9" transMin="4" transMax="14" transStep="0.5" isInside="false" positionSmoothingParameter="0.9"/>
+            <camera node="0&gt;21" rotatable="true" limit="true" rotMinX="-1.2" rotMaxX="1.2" transMin="0" transMax="0" isInside="true" useHeadTracking="true"/>
+        </cameras>
+        <mirrors>
+            <mirror node="0&gt;22" prio="1"/>
+            <mirror node="0&gt;23" prio="1"/>
+            <mirror node="0&gt;24" prio="2"/>
+        </mirrors>
+    </enterable>
+
+    <drivable>
+        <steeringWheel node="0&gt;25" indoorRotation="540" outdoorRotation="0"/>
+        <characterNode node="0&gt;26" cameraMinDistance="1.2" spineSpeed="0.01" spineRotation="0 0 0"/>
+    </drivable>
+
+    <lights>
+        <realLights>
+            <low>
+                <light node="0&gt;30"/>
+                <light node="0&gt;31"/>
+            </low>
+            <high>
+                <light node="0&gt;32"/>
+                <light node="0&gt;33"/>
+            </high>
+            <brakeLight>
+                <light node="0&gt;34"/>
+                <light node="0&gt;35"/>
+            </brakeLight>
+            <reverseLight>
+                <light node="0&gt;36"/>
+                <light node="0&gt;37"/>
+            </reverseLight>
+            <turnLightLeft>
+                <light node="0&gt;38"/>
+            </turnLightLeft>
+            <turnLightRight>
+                <light node="0&gt;39"/>
+            </turnLightRight>
+        </realLights>
+        <beaconLights>
+            <beaconLight node="0&gt;40" filename="$data/shared/assets/beaconLights/lizard/beaconLight01.i3d" speed="2"/>
+        </beaconLights>
+    </lights>
+
+    <attacherJoints>
+        <!-- Rear receiver hitch + gooseneck/fifth-wheel in the bed.
+             TODO: match node indices to the i3d. -->
+        <attacherJoint node="0&gt;50" jointType="trailer" lowerRotLimit="10 15 60" upperRotLimit="10 15 60" allowsJointLimitMovement="true" allowsLowering="false" brakeForce="0.5" dampening="0.5"/>
+        <attacherJoint node="0&gt;51" jointType="trailerSemi" lowerRotLimit="15 15 60" upperRotLimit="15 15 60" allowsJointLimitMovement="true" allowsLowering="false" brakeForce="0.5" dampening="0.5"/>
+    </attacherJoints>
+
+    <washable dirtDuration="90" washDuration="1" workMultiplier="4"/>
+
+    <licensePlates>
+        <licensePlate node="0&gt;60" positionOfChars="0 0 0.01" rotationOfChars="0 0 0" placementAreas="0&gt;61"/>
+    </licensePlates>
+</vehicle>
